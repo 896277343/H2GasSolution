@@ -2,33 +2,36 @@ import { Section, Container } from "@/components/craft";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { mainMenu, contentMenu } from "@/menu.config";
 import { siteConfig } from "@/site.config";
-import Logo from "@/public/logo.svg";
-import Image from "next/image";
 import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer>
+    <footer className="border-t border-white/10 bg-slate-950 text-white">
       <Section>
         <Container className="grid md:grid-cols-[1.5fr_0.5fr_0.5fr] gap-12">
           <div className="flex flex-col gap-6 not-prose">
             <Link href="/">
-              <h3 className="sr-only">{siteConfig.site_name}</h3>
-              <Image
-                src={Logo}
-                alt="Logo"
-                className="dark:invert"
-                width={42}
-                height={26.44}
-              />
+              <div className="flex items-center gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-800 text-sm font-bold text-white shadow-sm">
+                  H2
+                </div>
+                <div className="flex flex-col leading-tight">
+                  <span className="text-sm font-semibold text-white">
+                    H2 Gas Solution
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    Hydrogen Gas Solutions
+                  </span>
+                </div>
+              </div>
             </Link>
-            <p>{siteConfig.site_description}</p>
+            <p className="text-slate-300">{siteConfig.site_description}</p>
           </div>
           <div className="flex flex-col gap-2 text-sm">
             <h5 className="font-medium text-base">Website</h5>
             {Object.entries(mainMenu).map(([key, href]) => (
               <Link
-                className="hover:underline underline-offset-4"
+                className="text-slate-300 transition-colors hover:text-white"
                 key={href}
                 href={href}
               >
@@ -37,10 +40,10 @@ export function Footer() {
             ))}
           </div>
           <div className="flex flex-col gap-2 text-sm">
-            <h5 className="font-medium text-base">Blog</h5>
+            <h5 className="font-medium text-base">Capabilities</h5>
             {Object.entries(contentMenu).map(([key, href]) => (
               <Link
-                className="hover:underline underline-offset-4"
+                className="text-slate-300 transition-colors hover:text-white"
                 key={href}
                 href={href}
               >
@@ -49,11 +52,11 @@ export function Footer() {
             ))}
           </div>
         </Container>
-        <Container className="border-t not-prose flex flex-col md:flex-row md:gap-2 gap-6 justify-between md:items-center">
+        <Container className="not-prose flex flex-col gap-6 justify-between border-t border-white/10 md:flex-row md:items-center md:gap-2">
           <ThemeToggle />
-          <p className="text-muted-foreground">
-            &copy; <a href="https://9d8.dev">9d8</a>. All rights reserved.
-            2025-present.
+          <p className="text-slate-400">
+            &copy; {new Date().getFullYear()} {siteConfig.site_name}. Hydrogen
+            products and engineered gas systems.
           </p>
         </Container>
       </Section>

@@ -1,6 +1,5 @@
 import "./globals.css";
 
-import { Inter as FontSans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
@@ -11,18 +10,26 @@ import { cn } from "@/lib/utils";
 
 import type { Metadata } from "next";
 
-const font = FontSans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
-
 export const metadata: Metadata = {
-  title: "WordPress & Next.js Starter by 9d8",
+  title: "H2 Gas Solution | Full Life-Cycle Hydrogen Gas Solutions Provider",
   description:
-    "A starter template for Next.js with WordPress as a headless CMS.",
+    "Relations Instruments is a full life-cycle hydrogen gas solutions provider with 30 years of manufacturing experience in sensors, leak detection devices, analyzers, sample conditioning units, and control systems.",
   metadataBase: new URL(siteConfig.site_domain),
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "H2 Gas Solution",
+    description: siteConfig.site_description,
+    url: siteConfig.site_domain,
+    siteName: siteConfig.site_name,
+    locale: "en_US",
+    type: "website",
   },
 };
 
@@ -34,7 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={cn("min-h-screen font-sans antialiased", font.variable)}>
+      <body className={cn("min-h-screen font-sans antialiased")}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

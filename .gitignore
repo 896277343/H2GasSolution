@@ -40,3 +40,7 @@ next-env.d.ts
 .claude
 .factory
 RAILWAY-SETUP.md
+codex-dev-*.log
+_repo_probe/
+pdf-pages/
+pdf-pages-extra/

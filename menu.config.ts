@@ -1,12 +1,15 @@
 // Define the menu items
 export const mainMenu = {
   home: "/",
-  about: "https://github.com/9d8dev/next-wp",
-  blog: "/posts",
+  "hydrogen gas": "/hydrogen-gas",
+  products: "/products",
+  solutions: "/hydrogen-solutions",
+  industries: "/industries",
+  contact: "/contact",
 };
 
 export const contentMenu = {
-  categories: "/posts/categories",
-  tags: "/posts/tags",
-  authors: "/posts/authors",
+  supply: "/hydrogen-solutions",
+  purity: "/#products",
+  integration: "/industries",
 };

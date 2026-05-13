@@ -5,7 +5,8 @@ type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-  site_name: "next-wp",
-  site_description: "Starter template for Headless WordPress with Next.js",
-  site_domain: "https://next-wp.com",
+  site_name: "H2 Gas Solution",
+  site_description:
+    "A full life-cycle hydrogen gas solutions provider with 30 years of manufacturing experience, covering sensors, leak detection, analyzers, sample conditioning, and control systems.",
+  site_domain: "https://h2gassolution.com",
 };

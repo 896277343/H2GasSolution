@@ -3,8 +3,6 @@ import { MobileNav } from "@/components/nav/mobile-nav";
 import { mainMenu } from "@/menu.config";
 import { siteConfig } from "@/site.config";
 import { cn } from "@/lib/utils";
-import Logo from "@/public/logo.svg";
-import Image from "next/image";
 import Link from "next/link";
 
 interface NavProps {
@@ -16,7 +14,10 @@ interface NavProps {
 export function Nav({ className, children, id }: NavProps) {
   return (
     <nav
-      className={cn("sticky z-50 top-0 bg-background", "border-b", className)}
+      className={cn(
+        "sticky z-50 top-0 border-b border-white/10 bg-background/90 backdrop-blur",
+        className,
+      )}
       id={id}
     >
       <div
@@ -27,15 +28,17 @@ export function Nav({ className, children, id }: NavProps) {
           className="hover:opacity-75 transition-all flex gap-4 items-center"
           href="/"
         >
-          <Image
-            src={Logo}
-            alt="Logo"
-            loading="eager"
-            className="dark:invert"
-            width={42}
-            height={26.44}
-          />
-          <h2 className="text-sm">{siteConfig.site_name}</h2>
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-800 text-sm font-bold text-white shadow-sm">
+            H2
+          </div>
+          <div className="flex flex-col leading-tight">
+            <span className="text-sm font-semibold text-slate-950">
+              H2 Gas Solution
+            </span>
+            <span className="text-[11px] text-slate-500">
+              Hydrogen Gas Solutions
+            </span>
+          </div>
         </Link>
         {children}
         <div className="flex items-center gap-2">
@@ -48,8 +51,11 @@ export function Nav({ className, children, id }: NavProps) {
               </Button>
             ))}
           </div>
-          <Button asChild className="hidden sm:flex">
-            <Link href="https://github.com/9d8dev/next-wp">Get Started</Link>
+          <Button
+            asChild
+            className="hidden rounded-full border border-blue-900/30 bg-blue-900 px-5 text-white shadow-sm hover:bg-blue-800 sm:flex"
+          >
+            <Link href="/contact">Request a Proposal</Link>
           </Button>
           <MobileNav />
         </div>
