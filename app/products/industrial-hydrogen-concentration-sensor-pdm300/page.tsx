@@ -1,10 +1,17 @@
 import { Container, Section } from "@/components/craft";
 import { SendMessageSection } from "@/components/contact/send-message-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductGallery } from "@/components/products/product-gallery";
 import { CheckCircle2, ShieldCheck, Wrench } from "lucide-react";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildProductSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "PDM300 Industrial Hydrogen Concentration Sensor",
@@ -164,8 +171,37 @@ const gallery = [
 ];
 
 export default function Pdm300ProductPage() {
+  const path = "/products/industrial-hydrogen-concentration-sensor-pdm300";
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: "PDM300 Industrial Hydrogen Concentration Sensor", path },
+  ];
+  const schemas = [
+    buildWebPageSchema({
+      title: "PDM300 Industrial Hydrogen Concentration Sensor",
+      description:
+        "Explore the PDM300 industrial hydrogen concentration sensor for online hydrogen process monitoring, high-temperature high-humidity operation, and oxygen-free hydrogen detection.",
+      path,
+      breadcrumbItems,
+    }),
+    buildBreadcrumbSchema(breadcrumbItems),
+    buildFaqSchema(faqItems),
+    buildProductSchema({
+      name: "PDM300 Industrial Hydrogen Concentration Sensor",
+      description:
+        "Industrial online hydrogen concentration sensing for harsh environments and continuous process monitoring.",
+      path,
+      images: gallery,
+      category: "Industrial Hydrogen Concentration Sensor",
+      specs,
+      keywords: ["Industrial hydrogen sensor", "Hydrogen sensing layer"],
+    }),
+  ];
+
   return (
     <main>
+      <JsonLd data={schemas} />
       <Section className="overflow-hidden pb-3 pt-10 md:pb-4 md:pt-14">
         <Container className="max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
@@ -207,7 +243,9 @@ export default function Pdm300ProductPage() {
                   Request Quote
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/pdf/h2gassolution.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-sky-200 bg-sky-50 px-6 py-3 text-sm font-semibold text-sky-800 transition hover:border-sky-400 hover:bg-sky-100"
                 >
                   Download Datasheet

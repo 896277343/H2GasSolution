@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ProductPageTemplate
+      path="/products/hydrogen-dryer-rh-aqg-iii"
       badge="Hydrogen Dryer"
       marker="Hydrogen Process Control"
       title="RH-AQG-III Hydrogen Dryer"

@@ -1,8 +1,14 @@
 import { Container, Section } from "@/components/craft";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SendMessageSection } from "@/components/contact/send-message-section";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Gauge, Search, ShieldCheck, Waves } from "lucide-react";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Hydrogen Solutions by Industry",
@@ -246,8 +252,28 @@ const faqItems = [
 ];
 
 export default function IndustriesPage() {
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Industries", path: "/industries" },
+  ];
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+  const faqSchema = buildFaqSchema(faqItems);
+  const pageSchema = buildWebPageSchema({
+    title: "Hydrogen Solutions by Industry",
+    description:
+      "Explore hydrogen solutions by industry, including electrolyzers, fuel cells, battery rooms, refineries, manufacturing, storage, transport, and refueling applications.",
+    path: "/industries",
+    breadcrumbItems,
+    about: [
+      { "@type": "Thing", name: "Hydrogen industry applications" },
+      { "@type": "Thing", name: "Electrolyzer monitoring" },
+      { "@type": "Thing", name: "Hydrogen refueling safety" },
+    ],
+  });
+
   return (
     <main>
+      <JsonLd data={[pageSchema, breadcrumbSchema, faqSchema]} />
       <Section className="overflow-hidden pt-10 md:pt-14">
         <Container className="max-w-5xl">
           <div className="space-y-6">

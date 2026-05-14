@@ -1,9 +1,16 @@
 import { Container, Section } from "@/components/craft";
 import { SendMessageSection } from "@/components/contact/send-message-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductGallery } from "@/components/products/product-gallery";
 import { CheckCircle2, ShieldCheck, Wrench } from "lucide-react";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildProductSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "NA1000JA Online Hydrogen Leak Monitoring System",
@@ -131,8 +138,37 @@ const gallery = [
 ];
 
 export default function Na1000jaProductPage() {
+  const path = "/products/online-hydrogen-leak-monitoring-system-na1000ja";
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: "NA1000JA Online Hydrogen Leak Monitoring System", path },
+  ];
+  const schemas = [
+    buildWebPageSchema({
+      title: "NA1000JA Online Hydrogen Leak Monitoring System",
+      description:
+        "Explore the NA1000JA online hydrogen leak monitoring system for inner cooling water tank hydrogen concentration, leak volume monitoring, and hydrogen removal support.",
+      path,
+      breadcrumbItems,
+    }),
+    buildBreadcrumbSchema(breadcrumbItems),
+    buildFaqSchema(faqItems),
+    buildProductSchema({
+      name: "NA1000JA Online Hydrogen Leak Monitoring System",
+      description:
+        "Online hydrogen leakage monitoring for generator cooling-water applications, leak-volume tracking, and hydrogen removal support.",
+      path,
+      images: gallery,
+      category: "Online Hydrogen Leak Monitoring System",
+      specs,
+      keywords: ["Hydrogen leak monitoring", "Online hydrogen monitoring"],
+    }),
+  ];
+
   return (
     <main>
+      <JsonLd data={schemas} />
       <Section className="overflow-hidden pb-3 pt-10 md:pb-4 md:pt-14">
         <Container className="max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
@@ -174,7 +210,9 @@ export default function Na1000jaProductPage() {
                   Request Quote
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/pdf/h2gassolution.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-sky-200 bg-sky-50 px-6 py-3 text-sm font-semibold text-sky-800 transition hover:border-sky-400 hover:bg-sky-100"
                 >
                   Download Datasheet

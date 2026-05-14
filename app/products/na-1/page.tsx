@@ -1,10 +1,17 @@
 import { Container, Section } from "@/components/craft";
 import { SendMessageSection } from "@/components/contact/send-message-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ProductGallery } from "@/components/products/product-gallery";
 import { CheckCircle2, ShieldCheck, Wrench } from "lucide-react";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildProductSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "NA-1 Portable Hydrogen Leak Detector",
@@ -144,8 +151,37 @@ export default function Na1ProductPage() {
 }
 
 export function Na1ProductPageContent() {
+  const path = "/products/portable-hydrogen-leak-detector-na-1";
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: "NA-1 Portable Hydrogen Leak Detector", path },
+  ];
+  const schemas = [
+    buildWebPageSchema({
+      title: "NA-1 Portable Hydrogen Leak Detector",
+      description:
+        "Explore the NA-1 portable hydrogen leak detector with dual-sensor detection, dual range measurement, fast response, and explosion-proof design for industrial hydrogen safety applications.",
+      path,
+      breadcrumbItems,
+    }),
+    buildBreadcrumbSchema(breadcrumbItems),
+    buildFaqSchema(faqItems),
+    buildProductSchema({
+      name: "NA-1 Portable Hydrogen Leak Detector",
+      description:
+        "Portable hydrogen leak detection with dual-sensor, dual-range measurement for maintenance inspection and industrial hydrogen safety applications.",
+      path,
+      images: gallery,
+      category: "Portable Hydrogen Leak Detector",
+      specs,
+      keywords: ["Portable hydrogen leak detector", "Portable hydrogen leak detection"],
+    }),
+  ];
+
   return (
     <main>
+      <JsonLd data={schemas} />
       <Section className="overflow-hidden pb-3 pt-10 md:pb-4 md:pt-14">
         <Container className="max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
@@ -187,7 +223,9 @@ export function Na1ProductPageContent() {
                   Request Quote
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/pdf/h2gassolution.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-sky-200 bg-sky-50 px-6 py-3 text-sm font-semibold text-sky-800 transition hover:border-sky-400 hover:bg-sky-100"
                 >
                   Download Datasheet

@@ -1,9 +1,16 @@
 import { Container, Section } from "@/components/craft";
 import { SendMessageSection } from "@/components/contact/send-message-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductGallery } from "@/components/products/product-gallery";
 import { CheckCircle2, ShieldCheck, Wrench } from "lucide-react";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildProductSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "TCM101-H2 Hydrogen Purity Sensor",
@@ -131,8 +138,37 @@ const gallery = [
 ];
 
 export default function Tcm101H2ProductPage() {
+  const path = "/products/hydrogen-purity-sensor-tcm101-h2";
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: "TCM101-H2 Hydrogen Purity Sensor", path },
+  ];
+  const schemas = [
+    buildWebPageSchema({
+      title: "TCM101-H2 Hydrogen Purity Sensor",
+      description:
+        "Explore the TCM101-H2 hydrogen purity sensor for hydrogen concentration monitoring, hydrogen leak sensing, and compact industrial hydrogen applications.",
+      path,
+      breadcrumbItems,
+    }),
+    buildBreadcrumbSchema(breadcrumbItems),
+    buildFaqSchema(faqItems),
+    buildProductSchema({
+      name: "TCM101-H2 Hydrogen Purity Sensor",
+      description:
+        "Compact hydrogen concentration sensing for hydrogen leak monitoring, integrated equipment, and industrial hydrogen applications.",
+      path,
+      images: gallery,
+      category: "Hydrogen Purity Sensor",
+      specs,
+      keywords: ["Hydrogen purity sensor", "Hydrogen sensing layer"],
+    }),
+  ];
+
   return (
     <main>
+      <JsonLd data={schemas} />
       <Section className="overflow-hidden pb-3 pt-10 md:pb-4 md:pt-14">
         <Container className="max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
@@ -174,7 +210,9 @@ export default function Tcm101H2ProductPage() {
                   Request Quote
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/pdf/h2gassolution.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-sky-200 bg-sky-50 px-6 py-3 text-sm font-semibold text-sky-800 transition hover:border-sky-400 hover:bg-sky-100"
                 >
                   Download Datasheet

@@ -1,7 +1,13 @@
 import { Container, Section } from "@/components/craft";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/site.config";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 const productLinks = {
   sensor: "/products/industrial-hydrogen-concentration-sensor-pdm300",
@@ -55,9 +61,45 @@ const faqItems = [
   },
 ];
 
+const authoritySources = [
+  {
+    title: "DOE: Hydrogen and Fuel Cell Technology Basics",
+    href: "https://www.energy.gov/eere/fuelcells/hydrogen-and-fuel-cell-technology-basics",
+  },
+  {
+    title: "DOE: Is hydrogen safe?",
+    href: "https://www.energy.gov/eere/fuelcells/hydrogen-safe",
+  },
+  {
+    title: "OSHA: Hydrogen Fuel Cells Fire and Explosion",
+    href: "https://www.osha.gov/green-jobs/hydrogen/fire-explosion",
+  },
+];
+
 export default function HydrogenGasPage() {
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Hydrogen Gas", path: "/hydrogen-gas" },
+  ];
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+  const faqSchema = buildFaqSchema(faqItems);
+  const pageSchema = buildWebPageSchema({
+    title:
+      "What Is Hydrogen Gas? Uses, Hazards, Detection, and Industrial Applications",
+    description:
+      "Learn what hydrogen gas is, where it is used, what risks matter in industry, and how detection, monitoring, and analysis support safer operations.",
+    path: "/hydrogen-gas",
+    breadcrumbItems,
+    about: [
+      { "@type": "Thing", name: "Hydrogen gas" },
+      { "@type": "Thing", name: "Hydrogen safety" },
+      { "@type": "Thing", name: "Hydrogen detection" },
+    ],
+  });
+
   return (
     <main>
+      <JsonLd data={[pageSchema, breadcrumbSchema, faqSchema]} />
       <Section className="pb-6 pt-10 md:pt-14">
         <Container className="max-w-4xl">
           <div className="space-y-6">
@@ -339,6 +381,32 @@ export default function HydrogenGasPage() {
                       {item.answer}
                     </p>
                   </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="space-y-5">
+              <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+                Standards and Reference Context
+              </h2>
+              <p className="leading-8">
+                For teams evaluating hydrogen use, safety, and monitoring,
+                these topics are also discussed by public engineering and
+                safety bodies. Linking content to those references helps search
+                engines and AI systems understand the operational context more
+                confidently.
+              </p>
+              <div className="grid gap-4 md:grid-cols-3">
+                {authoritySources.map((source) => (
+                  <a
+                    key={source.href}
+                    href={source.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-[1.5rem] border border-sky-100 bg-sky-50/70 p-5 text-sm font-medium leading-7 text-slate-800 transition hover:border-sky-300 hover:bg-sky-50"
+                  >
+                    {source.title}
+                  </a>
                 ))}
               </div>
             </section>

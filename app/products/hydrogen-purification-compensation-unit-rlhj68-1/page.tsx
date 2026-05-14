@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ProductPageTemplate
+      path="/products/hydrogen-purification-compensation-unit-rlhj68-1"
       badge="Hydrogen Purification Compensation Unit"
       marker="Hydrogen Process Control"
       title="RLHJ68-1 Hydrogen Purification Compensation Unit"

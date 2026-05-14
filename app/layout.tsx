@@ -3,10 +3,15 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Analytics } from "@vercel/analytics/react";
 
 import { siteConfig } from "@/site.config";
 import { cn } from "@/lib/utils";
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from "@/lib/structured-data";
 
 import type { Metadata } from "next";
 
@@ -38,9 +43,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const organizationSchema = buildOrganizationSchema();
+  const websiteSchema = buildWebSiteSchema();
+
   return (
     <html lang="en" suppressHydrationWarning>
-      <head />
+      <head>
+        <JsonLd data={[organizationSchema, websiteSchema]} />
+      </head>
       <body className={cn("min-h-screen font-sans antialiased")}>
         <ThemeProvider
           attribute="class"

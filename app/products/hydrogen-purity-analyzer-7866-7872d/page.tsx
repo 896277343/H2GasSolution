@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ProductPageTemplate
+      path="/products/hydrogen-purity-analyzer-7866-7872d"
       badge="Hydrogen Purity Analyzer"
       marker="Hydrogen Analysis Layer"
       title="7866+7872D Hydrogen Purity Analyzer"

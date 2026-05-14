@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ProductPageTemplate
+      path="/products/integrated-hydrogen-control-unit-jcqk"
       badge="Integrated Hydrogen Control Unit"
       marker="Hydrogen Process Control"
       title="JCQK Integrated Hydrogen Control Unit"

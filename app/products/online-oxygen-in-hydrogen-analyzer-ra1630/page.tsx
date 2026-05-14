@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ProductPageTemplate
+      path="/products/online-oxygen-in-hydrogen-analyzer-ra1630"
       badge="Online Oxygen in Hydrogen Analyzer"
       marker="Hydrogen Analysis Layer"
       title="RA1630 Online Oxygen in Hydrogen Analyzer"

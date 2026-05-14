@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ProductPageTemplate
+      path="/products/online-precision-dew-point-meter-ra242j"
       badge="Online Precision Dew Point Meter"
       marker="Hydrogen Analysis Layer"
       title="RA242J Online Precision Dew Point Meter"

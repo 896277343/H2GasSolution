@@ -1,4 +1,9 @@
 import { Container, Section } from "@/components/craft";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,6 +15,21 @@ import {
   ShieldCheck,
   Siren,
 } from "lucide-react";
+
+const authoritySources = [
+  {
+    title: "U.S. Department of Energy: Hydrogen Fuel Basics",
+    href: "https://www.energy.gov/cmei/fuels/hydrogen-fuel-basics",
+  },
+  {
+    title: "U.S. Department of Energy: Safety, Codes and Standards Basics",
+    href: "https://www.energy.gov/cmei/fuels/safety-codes-and-standards-basics",
+  },
+  {
+    title: "OSHA: Hydrogen Fuel Cells",
+    href: "https://www.osha.gov/green-jobs/hydrogen",
+  },
+];
 
 const productCards = [
   {
@@ -70,8 +90,24 @@ const trustPoints = [
 ];
 
 export default function Home() {
+  const breadcrumbItems = [{ name: "Home", path: "/" }];
+  const homeSchema = buildWebPageSchema({
+    title: "H2 Gas Solution | Full Life-Cycle Hydrogen Gas Solutions Provider",
+    description:
+      "Relations Instruments helps industrial teams use hydrogen more safely with sensors, leak detection, analyzers, process control, and hydrogen handling systems.",
+    path: "/",
+    breadcrumbItems,
+    about: [
+      { "@type": "Thing", name: "Hydrogen gas safety" },
+      { "@type": "Thing", name: "Hydrogen leak detection" },
+      { "@type": "Thing", name: "Hydrogen gas analysis" },
+    ],
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+
   return (
     <main>
+      <JsonLd data={[homeSchema, breadcrumbSchema]} />
       <Section className="overflow-hidden pt-10 md:pt-16">
         <Container className="relative">
           <div className="absolute inset-x-12 top-0 -z-10 h-64 rounded-full bg-blue-500/18 blur-3xl" />
@@ -275,6 +311,38 @@ export default function Home() {
                 <p className="mt-2 text-sm leading-7 text-slate-600">{text}</p>
               </div>
             ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container className="max-w-5xl">
+          <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue-800">
+              Evidence and Standards
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
+              Built around hydrogen safety and engineering context
+            </h2>
+            <p className="mt-4 max-w-4xl text-base leading-8 text-slate-600">
+              Our hydrogen pages are organized around practical equipment use,
+              but the operating context also follows widely referenced safety
+              and technology guidance used by engineering teams, inspectors,
+              and project owners.
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {authoritySources.map((source) => (
+                <a
+                  key={source.href}
+                  href={source.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-[1.5rem] border border-blue-100 bg-blue-50/70 p-5 text-sm font-medium leading-7 text-slate-800 transition hover:border-blue-300 hover:bg-blue-50"
+                >
+                  {source.title}
+                </a>
+              ))}
+            </div>
           </div>
         </Container>
       </Section>

@@ -1,9 +1,16 @@
 import { Container, Section } from "@/components/craft";
 import { SendMessageSection } from "@/components/contact/send-message-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductGallery } from "@/components/products/product-gallery";
 import { CheckCircle2, ShieldCheck, Wrench } from "lucide-react";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildProductSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "RA601H (II) Portable Hydrogen Analyzer",
@@ -135,8 +142,37 @@ const gallery = [
 ];
 
 export default function Ra601hIiProductPage() {
+  const path = "/products/portable-hydrogen-analyzer-ra601h-ii";
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: "RA601H (II) Portable Hydrogen Analyzer", path },
+  ];
+  const schemas = [
+    buildWebPageSchema({
+      title: "RA601H (II) Portable Hydrogen Analyzer",
+      description:
+        "Explore the RA601H (II) portable hydrogen analyzer for hydrogen purity, humidity, oxygen content, and gas replacement measurement in hydrogen systems.",
+      path,
+      breadcrumbItems,
+    }),
+    buildBreadcrumbSchema(breadcrumbItems),
+    buildFaqSchema(faqItems),
+    buildProductSchema({
+      name: "RA601H (II) Portable Hydrogen Analyzer",
+      description:
+        "Portable hydrogen analysis for hydrogen purity, humidity, oxygen content, and gas replacement checks in field workflows.",
+      path,
+      images: gallery,
+      category: "Portable Hydrogen Analyzer",
+      specs,
+      keywords: ["Portable hydrogen analyzer", "Hydrogen analysis layer"],
+    }),
+  ];
+
   return (
     <main>
+      <JsonLd data={schemas} />
       <Section className="overflow-hidden pb-3 pt-10 md:pb-4 md:pt-14">
         <Container className="max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
@@ -178,7 +214,9 @@ export default function Ra601hIiProductPage() {
                   Request Quote
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/pdf/h2gassolution.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-sky-200 bg-sky-50 px-6 py-3 text-sm font-semibold text-sky-800 transition hover:border-sky-400 hover:bg-sky-100"
                 >
                   Download Datasheet

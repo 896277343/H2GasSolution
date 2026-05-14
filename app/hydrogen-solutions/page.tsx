@@ -1,4 +1,5 @@
 import { Container, Section } from "@/components/craft";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SendMessageSection } from "@/components/contact/send-message-section";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,6 +12,11 @@ import {
   Target,
   Waves,
 } from "lucide-react";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title:
@@ -263,9 +269,45 @@ const faqItems = [
   },
 ];
 
+const authoritySources = [
+  {
+    title: "DOE: Hydrogen Fuel Basics",
+    href: "https://www.energy.gov/cmei/fuels/hydrogen-fuel-basics",
+  },
+  {
+    title: "DOE: Safety, Codes and Standards Basics",
+    href: "https://www.energy.gov/cmei/fuels/safety-codes-and-standards-basics",
+  },
+  {
+    title: "NFPA 2: Hydrogen Technologies Code",
+    href: "https://www.nfpa.org/codes-and-standards/nfpa-2-standard-development/2",
+  },
+];
+
 export default function HydrogenSolutionsPage() {
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Hydrogen Solutions", path: "/hydrogen-solutions" },
+  ];
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+  const faqSchema = buildFaqSchema(faqItems);
+  const pageSchema = buildWebPageSchema({
+    title:
+      "Hydrogen Gas Solutions for Detection, Monitoring, Analysis, and Process Safety",
+    description:
+      "Explore hydrogen gas solutions for detection, monitoring, analysis, gas conditioning, storage, refueling, and integrated industrial hydrogen applications.",
+    path: "/hydrogen-solutions",
+    breadcrumbItems,
+    about: [
+      { "@type": "Thing", name: "Hydrogen gas solutions" },
+      { "@type": "Thing", name: "Hydrogen monitoring" },
+      { "@type": "Thing", name: "Hydrogen process safety" },
+    ],
+  });
+
   return (
     <main>
+      <JsonLd data={[pageSchema, breadcrumbSchema, faqSchema]} />
       <Section className="overflow-hidden pt-10 md:pt-14">
         <Container>
           <div className="space-y-8">
@@ -495,6 +537,35 @@ export default function HydrogenSolutionsPage() {
                     {block.text}
                   </p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="py-6">
+        <Container className="max-w-5xl">
+          <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+            <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+              Standards and Engineering References
+            </h2>
+            <p className="mt-4 text-base leading-8 text-slate-700">
+              Hydrogen solution design usually connects product selection with
+              public safety guidance, code expectations, and process knowledge.
+              These references help frame where detection, analysis, and
+              handling equipment fit in broader industrial hydrogen systems.
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {authoritySources.map((source) => (
+                <a
+                  key={source.href}
+                  href={source.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-[1.5rem] border border-sky-100 bg-sky-50/70 p-5 text-sm font-medium leading-7 text-slate-800 transition hover:border-sky-300 hover:bg-sky-50"
+                >
+                  {source.title}
+                </a>
               ))}
             </div>
           </div>

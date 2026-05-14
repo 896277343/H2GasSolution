@@ -1,7 +1,13 @@
 import { Container, Section } from "@/components/craft";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SendMessageSection } from "@/components/contact/send-message-section";
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Contact Us for SF6 and Hydrogen Gas Solutions",
@@ -52,8 +58,28 @@ const faqItems = [
 ];
 
 export default function ContactPage() {
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ];
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+  const faqSchema = buildFaqSchema(faqItems);
+  const pageSchema = buildWebPageSchema({
+    title: "Contact Us for SF6 and Hydrogen Gas Solutions",
+    description:
+      "Contact us for hydrogen gas detection, analyzers, sensors, industrial monitoring support, OEM discussions, and quotation requests.",
+    path: "/contact",
+    type: "ContactPage",
+    breadcrumbItems,
+    about: [
+      { "@type": "Thing", name: "Hydrogen gas solutions" },
+      { "@type": "Thing", name: "Industrial gas detection support" },
+    ],
+  });
+
   return (
     <main>
+      <JsonLd data={[pageSchema, breadcrumbSchema, faqSchema]} />
       <Section className="pb-2 pt-10 md:pb-3 md:pt-14">
         <Container className="max-w-5xl">
           <div className="space-y-4">

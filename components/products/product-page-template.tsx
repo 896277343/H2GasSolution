@@ -1,8 +1,15 @@
 import { Container, Section } from "@/components/craft";
 import { SendMessageSection } from "@/components/contact/send-message-section";
+import { JsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
 import { ProductGallery } from "@/components/products/product-gallery";
 import { CheckCircle2, ShieldCheck, Wrench } from "lucide-react";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildProductSchema,
+  buildWebPageSchema,
+} from "@/lib/structured-data";
 
 type ItemText = {
   title: string;
@@ -20,6 +27,7 @@ type SpecItem = {
 };
 
 type ProductPageTemplateProps = {
+  path: string;
   badge: string;
   marker: string;
   title: string;
@@ -38,6 +46,7 @@ type ProductPageTemplateProps = {
 };
 
 export function ProductPageTemplate({
+  path,
   badge,
   marker,
   title,
@@ -54,8 +63,36 @@ export function ProductPageTemplate({
   faqItems,
   ctaText,
 }: ProductPageTemplateProps) {
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: title, path },
+  ];
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+  const faqSchema = buildFaqSchema(faqItems);
+  const pageSchema = buildWebPageSchema({
+    title,
+    description,
+    path,
+    breadcrumbItems,
+    about: [
+      { "@type": "Thing", name: badge },
+      { "@type": "Thing", name: "Hydrogen product page" },
+    ],
+  });
+  const productSchema = buildProductSchema({
+    name: title,
+    description,
+    path,
+    images: gallery,
+    category: badge,
+    specs,
+    keywords: [badge, marker, "Hydrogen products"],
+  });
+
   return (
     <main>
+      <JsonLd data={[pageSchema, breadcrumbSchema, faqSchema, productSchema]} />
       <Section className="overflow-hidden pb-3 pt-10 md:pb-4 md:pt-14">
         <Container className="max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
@@ -95,7 +132,9 @@ export function ProductPageTemplate({
                   Request Quote
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/pdf/h2gassolution.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-blue-200 bg-blue-50 px-6 py-3 text-sm font-semibold text-blue-900 transition hover:border-blue-400 hover:bg-blue-100"
                 >
                   Download Datasheet

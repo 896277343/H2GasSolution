@@ -1,8 +1,14 @@
 import { Container, Section } from "@/components/craft";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Hydrogen Products",
@@ -204,8 +210,30 @@ const productGroups: ProductGroup[] = [
 ];
 
 export default function ProductsPage() {
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+  ];
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+  const collectionSchema = buildCollectionPageSchema({
+    title: "Hydrogen Products",
+    description:
+      "Browse hydrogen sensors, portable and fixed leak detection, hydrogen analyzers, and hydrogen process control products.",
+    path: "/products",
+    breadcrumbItems,
+    itemListElement: productGroups
+      .flatMap((group) => group.items)
+      .map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(item.href),
+        name: item.name,
+      })),
+  });
+
   return (
     <main>
+      <JsonLd data={[collectionSchema, breadcrumbSchema]} />
       <Section className="overflow-hidden pb-6 pt-10 md:pb-8 md:pt-14">
         <Container className="max-w-6xl">
           <div className="space-y-6">
